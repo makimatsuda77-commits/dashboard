@@ -161,6 +161,13 @@
     letter-spacing: 0.05em;
   }
 
+
+  /* ---- 12月：そりのサンタ ---- */
+  #santa { position: fixed; top: 6vh; left: -30vmin; width: 26vmin; pointer-events: none; z-index: 5;
+    -webkit-animation: santafly 28s linear infinite; animation: santafly 28s linear infinite; }
+  @-webkit-keyframes santafly { 0% { -webkit-transform: translateX(0) translateY(0); } 25% { -webkit-transform: translateX(40vw) translateY(-2vh); } 50% { -webkit-transform: translateX(75vw) translateY(1vh); } 75% { -webkit-transform: translateX(110vw) translateY(-2vh); } 100% { -webkit-transform: translateX(145vw) translateY(0); } }
+  @keyframes santafly { 0% { transform: translateX(0) translateY(0); } 25% { transform: translateX(40vw) translateY(-2vh); } 50% { transform: translateX(75vw) translateY(1vh); } 75% { transform: translateX(110vw) translateY(-2vh); } 100% { transform: translateX(145vw) translateY(0); } }
+
   /* ---- 夜間の減光オーバーレイ ---- */
   #dim {
     position: fixed;
@@ -246,6 +253,17 @@
     <p class="hint">常時表示：設定 → 画面表示と明るさ → 自動ロック → なし</p>
   </div>
 </main>
+<div id="santa" style="display:none"><svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="70" cy="38" rx="34" ry="20" fill="#8a5a3b"/><circle cx="38" cy="26" r="13" fill="#8a5a3b"/>
+<path d="M28 18 L18 2 M34 15 L30 -2" stroke="#d9b26a" stroke-width="4" fill="none"/>
+<circle cx="26" cy="28" r="4" fill="#c0392b"/><rect x="58" y="52" width="7" height="26" fill="#6e452a"/><rect x="84" y="52" width="7" height="26" fill="#6e452a"/>
+<path d="M100 45 Q150 38 185 45" stroke="#d9b26a" stroke-width="3" fill="none"/>
+<path d="M150 78 Q200 92 240 70 L232 52 L165 52 Q148 64 150 78" fill="#b5564a"/>
+<path d="M145 92 Q200 104 248 84" stroke="#d9b26a" stroke-width="5" fill="none"/>
+<circle cx="198" cy="34" r="14" fill="#f2c9a0"/><path d="M184 30 Q198 8 222 22 L210 34 Z" fill="#c0392b"/><circle cx="223" cy="22" r="6" fill="#fff"/>
+<path d="M186 42 Q198 62 212 42 Q198 50 186 42" fill="#fff"/><rect x="182" y="44" width="34" height="26" rx="8" fill="#c0392b"/>
+<rect x="160" y="38" width="26" height="26" rx="5" fill="#4a6fa5"/><rect x="170" y="38" width="5" height="26" fill="#d9b26a"/>
+</svg></div>
 <div id="dim"></div>
 
 <script>
@@ -327,6 +345,7 @@
       renderDate(now);
     }
     var h = now.getUTCHours();
+    el("santa").style.display = (now.getUTCMonth()===11) ? "block" : "none";
     el("dim").style.opacity = (h >= 22 || h < 6) ? "0.45" : "0";
   }
 
