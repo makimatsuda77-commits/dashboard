@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="ダッシュボード" />
+<link rel="icon" href="data:," />
+<title>ダッシュボード</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #10161d;
+    color: #f0ead9;
+    font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    min-height: 100%;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 3.2vmin 4vmin;
+    padding-bottom: max(3.2vmin, env(safe-area-inset-bottom, 0px));
+  }
+
+  /* ---- 上段：時計とカレンダー ---- */
+  .top {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-align-items: center;
+    align-items: center;
+  }
+  .clockbox { text-align: center; }
+  .date-ja {
+    font-size: 4.4vmin;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #e8e0c8;
+  }
+  .date-ja .dow { color: #d9b26a; }
+  .clock {
+    font-size: 19vmin;
+    font-weight: 200;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    color: #f7f2e2;
+  }
+  .clock .sec {
+    font-size: 0.38em;
+    font-weight: 300;
+    color: #9fb3c4;
+    margin-left: 0.12em;
+  }
+  .subline {
+    font-size: 3vmin;
+    color: #93a7ba;
+    letter-spacing: 0.04em;
+  }
+  .subline .fr { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+
+  .calbox { margin-top: 3vmin; width: 100%; max-width: 560px; }
+  .cal-title {
+    text-align: center;
+    font-size: 3.4vmin;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #c9d4de;
+    margin-bottom: 1.2vmin;
+  }
+  table.cal { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.cal th, table.cal td {
+    text-align: center;
+    font-size: 3.1vmin;
+    padding: 0.55vmin 0;
+    color: #d7dee5;
+    font-variant-numeric: tabular-nums;
+  }
+  table.cal th { font-size: 2.6vmin; color: #7e93a6; font-weight: 600; padding-bottom: 0.8vmin; }
+  table.cal .sun { color: #e0957f; }
+  table.cal .sat { color: #8ab4e0; }
+  table.cal .today {
+    display: inline-block;
+    width: 1.85em; height: 1.85em; line-height: 1.85em;
+    border-radius: 50%;
+    background: #d9b26a;
+    color: #1a1408;
+    font-weight: 700;
+  }
+
+  /* ---- トリコロールの細い線 ---- */
+  .tricolore {
+    display: -webkit-flex;
+    display: flex;
+    height: 3px;
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 3vmin 0;
+    opacity: 0.75;
+  }
+  .tricolore span { -webkit-flex: 1; flex: 1; }
+  .tricolore .b { background: #4a6fa5; }
+  .tricolore .w { background: #e8e2d0; }
+  .tricolore .r { background: #b5564a; }
+
+  /* ---- フランス語表現 ---- */
+  .expr-head {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-align-items: baseline;
+    align-items: baseline;
+    margin-bottom: 1.6vmin;
+  }
+  .expr-label {
+    font-size: 3.2vmin;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #d9b26a;
+    margin-right: 2.5vmin;
+    white-space: nowrap;
+  }
+  .expr-topic {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 3.6vmin;
+    color: #e8e0c8;
+  }
+  ul.expr { list-style: none; }
+  ul.expr li {
+    padding: 1.15vmin 0;
+    border-top: 1px solid #26313d;
+  }
+  ul.expr .fr {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3.9vmin;
+    font-weight: 700;
+    color: #f4eedd;
+  }
+  ul.expr .ja {
+    font-size: 3vmin;
+    color: #a9bccb;
+    margin-left: 1.6vmin;
+  }
+  .hint {
+    margin-top: 2.4vmin;
+    text-align: center;
+    font-size: 2.2vmin;
+    color: #5d7184;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- 夜間の減光オーバーレイ ---- */
+  #dim {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    -webkit-transition: opacity 2s ease;
+    transition: opacity 2s ease;
+  }
+
+  /* ---- 横向き（iPad mini 横置き想定） ---- */
+  @media (orientation: landscape) and (min-width: 700px) {
+    .top {
+      -webkit-flex-direction: row;
+      flex-direction: row;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+    .clockbox { text-align: left; -webkit-flex: 1.25; flex: 1.25; }
+    .clock { font-size: 17.5vmin; }
+    .calbox { margin-top: 0; width: 38%; max-width: 400px; }
+    ul.expr {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+    }
+    ul.expr li { width: 50%; padding-right: 4vmin; }
+    ul.expr li:nth-child(odd) { padding-right: 4vmin; }
+    .hint { text-align: right; }
+  }
+
+  /* ---- スマホ縦 ---- */
+  @media (max-width: 600px) {
+    .wrap { padding: 22px 18px; }
+    .date-ja { font-size: 20px; }
+    .clock { font-size: 76px; }
+    .subline { font-size: 15px; }
+    .cal-title { font-size: 17px; }
+    table.cal th { font-size: 13px; }
+    table.cal td { font-size: 16px; padding: 4px 0; }
+    .expr-label { font-size: 16px; }
+    .expr-topic { font-size: 18px; margin-top: 4px; }
+    ul.expr li { padding: 9px 0; }
+    ul.expr .fr { font-size: 20px; display: block; }
+    ul.expr .ja { font-size: 15px; margin-left: 0; }
+    .hint { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="top">
+    <div class="clockbox">
+      <div class="date-ja" id="dateJa">—</div>
+      <div class="clock"><span id="clockHm">--:--</span><span class="sec" id="clockSec">--</span></div>
+      <div class="subline"><span class="fr" id="dateFr"></span><span id="paris"></span></div>
+    </div>
+    <div class="calbox">
+      <div class="cal-title" id="calTitle"></div>
+      <div id="calBody"></div>
+    </div>
+  </section>
+
+  <div>
+    <div class="tricolore"><span class="b"></span><span class="w"></span><span class="r"></span></div>
+    <section>
+      <div class="expr-head">
+        <span class="expr-label">今日のフランス語表現</span>
+        <span class="expr-topic">En France, le réseau mobile 2G s'éteint définitivement</span>
+      </div>
+      <ul class="expr">
+        <li><span class="fr">s'éteindre définitivement</span><span class="ja">完全に終了する、消える</span></li>
+        <li><span class="fr">uniquement compatible avec</span><span class="ja">〜にしか対応していない</span></li>
+        <li><span class="fr">un boîtier de téléassistance</span><span class="ja">見守り・緊急通報用の端末</span></li>
+        <li><span class="fr">en cas de chute ou de détresse</span><span class="ja">転倒したり、助けが必要になったりしたときに</span></li>
+        <li><span class="fr">libérer des fréquences au profit de</span><span class="ja">〜のために周波数を空ける</span></li>
+      </ul>
+    </section>
+    <p class="hint">常時表示：設定 → 画面表示と明るさ → 自動ロック → なし</p>
+  </div>
+</main>
+<div id="dim"></div>
+
+<script>
+(function () {
+  var DOW_JA = ["日", "月", "火", "水", "木", "金", "土"];
+  var DOW_FR = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  var MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin",
+                 "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function el(id) { return document.getElementById(id); }
+
+  /* パリの時差（夏時間：3月最終日曜〜10月最終日曜） */
+  function lastSunday(year, month) {
+    var d = new Date(Date.UTC(year, month + 1, 0));
+    return d.getUTCDate() - d.getUTCDay();
+  }
+  function parisTime(now) {
+    var y = now.getUTCFullYear();
+    var start = Date.UTC(y, 2, lastSunday(y, 2), 1, 0, 0);
+    var end = Date.UTC(y, 9, lastSunday(y, 9), 1, 0, 0);
+    var t = now.getTime();
+    var offset = (t >= start && t < end) ? 2 : 1;
+    var p = new Date(t + offset * 3600000);
+    return pad(p.getUTCHours()) + ":" + pad(p.getUTCMinutes());
+  }
+
+  /* now は日本時間にずらした Date（UTCのメソッドで読む） */
+  function renderCalendar(now) {
+    var y = now.getUTCFullYear(), m = now.getUTCMonth(), today = now.getUTCDate();
+    el("calTitle").innerHTML = y + "年 " + (m + 1) + "月";
+    var firstDow = new Date(Date.UTC(y, m, 1)).getUTCDay();
+    var days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    var html = '<table class="cal"><tr>';
+    var i, d, dow;
+    for (i = 0; i < 7; i++) {
+      var cls = i === 0 ? ' class="sun"' : (i === 6 ? ' class="sat"' : "");
+      html += "<th" + cls + ">" + DOW_JA[i] + "</th>";
+    }
+    html += "</tr><tr>";
+    for (i = 0; i < firstDow; i++) { html += "<td></td>"; }
+    dow = firstDow;
+    for (d = 1; d <= days; d++) {
+      if (dow === 7) { html += "</tr><tr>"; dow = 0; }
+      var c = dow === 0 ? ' class="sun"' : (dow === 6 ? ' class="sat"' : "");
+      if (d === today) {
+        html += "<td><span class=\"today\">" + d + "</span></td>";
+      } else {
+        html += "<td" + c + ">" + d + "</td>";
+      }
+      dow++;
+    }
+    while (dow < 7) { html += "<td></td>"; dow++; }
+    html += "</tr></table>";
+    el("calBody").innerHTML = html;
+  }
+
+  function renderDate(now) {
+    el("dateJa").innerHTML =
+      now.getUTCFullYear() + "年" + (now.getUTCMonth() + 1) + "月" + now.getUTCDate() +
+      '日 <span class="dow">（' + DOW_JA[now.getUTCDay()] + "）</span>";
+    el("dateFr").innerHTML =
+      DOW_FR[now.getUTCDay()] + " " + now.getUTCDate() + " " +
+      MOIS_FR[now.getUTCMonth()] + " " + now.getUTCFullYear();
+    renderCalendar(now);
+  }
+
+  var lastDateKey = "";
+  function tick() {
+    var real = new Date();
+    /* 端末のタイムゾーンによらず日本時間（UTC+9）で表示 */
+    var now = new Date(real.getTime() + 9 * 3600000);
+    el("clockHm").innerHTML = pad(now.getUTCHours()) + ":" + pad(now.getUTCMinutes());
+    el("clockSec").innerHTML = pad(now.getUTCSeconds());
+    el("paris").innerHTML = "　・　パリ " + parisTime(real);
+    var key = now.getUTCFullYear() + "-" + now.getUTCMonth() + "-" + now.getUTCDate();
+    if (key !== lastDateKey) {
+      lastDateKey = key;
+      renderDate(now);
+    }
+    var h = now.getUTCHours();
+    el("dim").style.opacity = (h >= 22 || h < 6) ? "0.45" : "0";
+  }
+
+  tick();
+  setInterval(tick, 250);
+})();
+</script>
+</body>
+</html>
