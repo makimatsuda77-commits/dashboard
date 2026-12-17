@@ -236,7 +236,7 @@
     <div class="calbox">
       <div class="cal-title" id="calTitle"></div>
       <div id="calBody"></div>
-      <div class="meetings"><div id="meetMon" style="display:none"><span class="t">今日 13時〜</span> 高在長スタッフミーティング</div><div id="meetThu" style="display:none"><span class="t">今日 11時〜</span> GNRCスタッフミーティング</div></div>
+      <div class="meetings"><div id="meetToday"></div></div>
 
     </div>
   </section>
@@ -351,7 +351,6 @@
       renderDate(now);
     }
     var h = now.getUTCHours();
-    el("meetMon").style.display = (now.getUTCDay()===1) ? "block" : "none"; el("meetThu").style.display = (now.getUTCDay()===4) ? "block" : "none";
     el("santa").style.display = (now.getUTCMonth()===11) ? "block" : "none";
     el("dim").style.opacity = (h >= 22 || h < 6) ? "0.45" : "0";
   }
