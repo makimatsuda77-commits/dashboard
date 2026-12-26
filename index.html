@@ -172,6 +172,10 @@
   @-webkit-keyframes santafly { 0% { -webkit-transform: translateX(0) translateY(0); } 25% { -webkit-transform: translateX(40vw) translateY(-2vh); } 50% { -webkit-transform: translateX(75vw) translateY(1vh); } 75% { -webkit-transform: translateX(110vw) translateY(-2vh); } 100% { -webkit-transform: translateX(145vw) translateY(0); } }
   @keyframes santafly { 0% { transform: translateX(0) translateY(0); } 25% { transform: translateX(40vw) translateY(-2vh); } 50% { transform: translateX(75vw) translateY(1vh); } 75% { transform: translateX(110vw) translateY(-2vh); } 100% { transform: translateX(145vw) translateY(0); } }
 
+  /* ---- 1月：ガレット・デ・ロワの王冠 ---- */
+  #galette { position: fixed; top: 4vh; left: -24vmin; width: 20vmin; pointer-events: none; z-index: 5;
+    -webkit-animation: santafly 42s linear infinite; animation: santafly 42s linear infinite; }
+
   /* ---- 夜間の減光オーバーレイ ---- */
   #dim {
     position: fixed;
@@ -269,6 +273,13 @@
 <path d="M186 42 Q198 62 212 42 Q198 50 186 42" fill="#fff"/><rect x="182" y="44" width="34" height="26" rx="8" fill="#c0392b"/>
 <rect x="160" y="38" width="26" height="26" rx="5" fill="#4a6fa5"/><rect x="170" y="38" width="5" height="26" fill="#d9b26a"/>
 </svg></div>
+<div id="galette" style="display:none"><svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+<path d="M55 58 L45 18 L78 42 L110 10 L142 42 L175 18 L165 58 Q110 72 55 58" fill="#e8c15a" stroke="#b98a2e" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="45" cy="16" r="7" fill="#e8c15a"/><circle cx="110" cy="9" r="8" fill="#e8c15a"/><circle cx="175" cy="16" r="7" fill="#e8c15a"/>
+<circle cx="82" cy="50" r="6" fill="#b5564a"/><circle cx="110" cy="46" r="6" fill="#4a6fa5"/><circle cx="138" cy="50" r="6" fill="#b5564a"/>
+<ellipse cx="110" cy="96" rx="82" ry="27" fill="#d99a4e" stroke="#a96f2c" stroke-width="4"/>
+<path d="M42 88 Q110 66 178 88 M42 104 Q110 82 178 104 M70 76 Q92 96 70 116 M110 72 Q110 96 110 120 M150 76 Q128 96 150 116" stroke="#a96f2c" stroke-width="3" fill="none" opacity="0.65"/>
+</svg></div>
 <div id="dim"></div>
 
 <script>
@@ -351,6 +362,7 @@
     }
     var h = now.getUTCHours();
     el("santa").style.display = (now.getUTCMonth()===11) ? "block" : "none";
+    el("galette").style.display = (now.getUTCMonth()===0) ? "block" : "none";
     el("dim").style.opacity = (h >= 22 || h < 6) ? "0.45" : "0";
   }
 
